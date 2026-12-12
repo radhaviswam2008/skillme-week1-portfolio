@@ -1,7 +1,5 @@
 
-/* ------------------------------
-   1. CSS Variables
------------------------------- */
+/*    1. CSS Variables */
 
 :root {
     --primary-color: #315c45;
@@ -18,9 +16,7 @@
 }
 
 
-/* ------------------------------
-   2. Global Styles
------------------------------- */
+/*    2. Global Styles */
 
 * {
     margin: 0;
@@ -45,9 +41,7 @@ a {
 }
 
 
-/* ------------------------------
-   3. Header and Navigation
------------------------------- */
+/* 3. Header and Navigation*/
 
 .header {
     width: 100%;
@@ -96,9 +90,7 @@ a {
 }
 
 
-/* ------------------------------
-   4. About Section
------------------------------- */
+/* 4. About Section */
 
 .about-section {
     min-height: 580px;
@@ -159,9 +151,7 @@ a {
 }
 
 
-/* ------------------------------
-   5. Buttons
------------------------------- */
+/* 5. Buttons*/
 
 .primary-button {
     display: inline-block;
@@ -184,9 +174,7 @@ a {
 }
 
 
-/* ------------------------------
-   6. Projects Section
------------------------------- */
+/* 6. Projects Section */
 
 .projects-section {
     padding: var(--section-padding);
@@ -270,9 +258,7 @@ a {
 }
 
 
-/* ------------------------------
-   7. Contact Section
------------------------------- */
+/* 7. Contact Section*/
 
 .contact-section {
     padding: var(--section-padding);
@@ -286,9 +272,7 @@ a {
 }
 
 
-/* ------------------------------
-   8. Footer
------------------------------- */
+/* 8. Footer */
 
 .footer {
     padding: 25px 10%;
@@ -301,9 +285,7 @@ a {
 }
 
 
-/* ------------------------------
-   9. Responsive Design
------------------------------- */
+/* 9. Responsive Design */
 
 @media (max-width: 768px) {
 
