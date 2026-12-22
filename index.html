@@ -17,14 +17,30 @@
     <header class="header">
 
         <nav class="navbar">
-            <a href="#" class="logo">RK<span>.</span></a>
 
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <a href="#" class="logo">RK<span>.</span></a>
+
+    <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul class="nav-links" id="primary-navigation">
+
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+</nav>
 
     </header>
 
@@ -58,55 +74,62 @@
         </section>
        
 <section id="projects" class="projects-section">
-    <h2>My Projects</h2>
 
-    <div class="project-container">
+    <div class="section-heading">
 
-        <article class="project-card">
-            <h3>StockSaathi AI</h3>
-            <p>
-                A voice-first AI-powered solution designed to help
-                small shopkeepers manage inventory, track sales,
-                and simplify daily business operations.
-            </p>
-            <div class="project-tags">
-                <span>React</span>
-                <span>Node.js</span>
-                <span>MongoDB</span>
-                <span>AI</span>
-            </div>
-        </article>
+        <h2>My Projects</h2>
 
-        <article class="project-card">
-            <h3>Agri-Yatra</h3>
-            <p>
-                An AI-based smart farmer procurement system that
-                streamlines crop procurement through intelligent
-                slot allocation, notifications, queue management,
-                and payment tracking.
-            </p>
-            <div class="project-tags">
-                <span>AI</span>
-                <span>Web Development</span>
-                <span>Smart Procurement</span>
-            </div>
-        </article>
-
-        <article class="project-card">
-            <h3>DREAM//OS</h3>
-            <p>
-                An interactive 3D dream-world experience featuring
-                Pip, a Junior Dream Engineer, bringing storytelling
-                and immersive visual interactions together.
-            </p>
-            <div class="project-tags">
-                <span>React</span>
-                <span>Three.js</span>
-                <span>3D Experience</span>
-            </div>
-        </article>
+        <p>
+            A collection of projects I've built and explored.
+        </p>
 
     </div>
+
+    <!-- Project Filters -->
+
+    <div class="project-filters" role="group"
+         aria-label="Filter projects">
+
+        <button class="filter-btn active"
+                data-filter="all"
+                aria-pressed="true">
+            All
+        </button>
+
+        <button class="filter-btn"
+                data-filter="AI"
+                aria-pressed="false">
+            AI
+        </button>
+
+        <button class="filter-btn"
+                data-filter="Full Stack"
+                aria-pressed="false">
+            Full Stack
+        </button>
+
+        <button class="filter-btn"
+                data-filter="Web Development"
+                aria-pressed="false">
+            Web Development
+        </button>
+
+        <button class="filter-btn"
+                data-filter="3D Experience"
+                aria-pressed="false">
+            3D
+        </button>
+
+    </div>
+
+    <!-- JavaScript will insert project cards here -->
+
+    <div class="project-container"
+         id="project-container"
+         aria-live="polite">
+
+    </div>
+
 </section>
 
 
@@ -136,7 +159,7 @@
 
     </main>
 
-
+    <script src="script.js" defer></script>
    
 
 </body>
