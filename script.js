@@ -173,3 +173,215 @@ navLinks.querySelectorAll("a").forEach(link => {
 renderProjects();
 
 console.log("Portfolio JavaScript loaded successfully!");
+
+
+
+/* =========================================
+   WEEK 3 - GITHUB API INTEGRATION
+========================================= */
+
+const githubUsername = "radhaviswam2008";
+
+const githubContainer =
+    document.querySelector("#github-repos");
+
+
+async function loadRepos() {
+
+    try {
+
+        const response = await fetch(
+            `https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=100`
+        );
+
+        // Check HTTP response status
+
+        if (!response.ok) {
+            throw new Error(
+                `GitHub API Error: ${response.status}`
+            );
+        }
+
+        // Convert JSON into JavaScript data
+
+        const repos = await response.json();
+
+        // Handle empty repository list
+
+        if (!Array.isArray(repos) || repos.length === 0) {
+
+            githubContainer.innerHTML = `
+                <p class="repo-status">
+                    No public repositories found.
+                </p>
+            `;
+
+            return;
+        }
+
+        // Sort repositories by star count
+
+        repos.sort((a, b) => {
+            return b.stargazers_count - a.stargazers_count;
+        });
+
+        // Clear loading message
+
+        githubContainer.innerHTML = "";
+
+        // Create repository cards
+
+        repos.forEach(repo => {
+
+            const card = document.createElement("article");
+
+            card.className = "github-card";
+
+            const title = document.createElement("h3");
+
+            title.textContent = repo.name;
+
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                repo.description || "No description yet";
+
+
+            const language = document.createElement("span");
+
+            language.className = "repo-language";
+
+            language.textContent =
+                `Language: ${repo.language || "Not specified"}`;
+
+
+            const stars = document.createElement("span");
+
+            stars.className = "repo-stars";
+
+            stars.textContent =
+                `⭐ ${repo.stargazers_count} Stars`;
+
+
+            const link = document.createElement("a");
+
+            link.className = "repo-link";
+
+            link.textContent = "View Repository ↗";
+
+            link.href = repo.html_url;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+
+            // Add elements to card
+
+            card.append(
+                title,
+                description,
+                language,
+                stars,
+                link
+            );
+
+            // Add card to GitHub section
+
+            githubContainer.appendChild(card);
+
+        });
+
+    }
+
+    catch (error) {
+
+        console.error("GitHub API Error:", error);
+
+        githubContainer.innerHTML = `
+            <p class="repo-status">
+                Unable to load repositories.
+                Please try again later.
+            </p>
+        `;
+
+    }
+
+}
+
+
+// Call API when page loads
+
+loadRepos();
+
+
+/* =========================================
+   WEEK 3 - DARK MODE
+========================================= */
+
+const themeToggle =
+    document.querySelector("#theme-toggle");
+
+const themeIcon =
+    document.querySelector("#theme-icon");
+
+
+// Read previously saved theme
+
+const savedTheme =
+    localStorage.getItem("theme") || "light";
+
+
+// Function to apply theme
+
+function applyTheme(theme) {
+
+    if (theme === "dark") {
+
+        document.body.classList.add("dark");
+
+        themeIcon.textContent = "☀️";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+    } else {
+
+        document.body.classList.remove("dark");
+
+        themeIcon.textContent = "🌙";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    }
+
+}
+
+
+// Apply saved theme when page loads
+
+applyTheme(savedTheme);
+
+
+// Toggle theme on button click
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark =
+        document.body.classList.contains("dark");
+
+    const newTheme = isDark ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+    // Save visitor preference
+
+    localStorage.setItem("theme", newTheme);
+
+});

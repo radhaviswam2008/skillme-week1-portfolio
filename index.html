@@ -14,35 +14,47 @@
 <body>
 
     <!-- Header -->
-    <header class="header">
+<header class="header">
 
-        <nav class="navbar">
+    <nav class="navbar">
 
-    <a href="#" class="logo">RK<span>.</span></a>
+        <a href="#" class="logo">RK<span>.</span></a>
 
-    <button
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-    >
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-    <ul class="nav-links" id="primary-navigation">
+        <ul class="nav-links" id="primary-navigation">
 
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#github">GitHub</a></li>
+            <li><a href="#contact">Contact</a></li>
 
-    </ul>
+        </ul>
 
-</nav>
+        <!-- Week 3: Dark Mode Toggle -->
+        <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+        >
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
 
-    </header>
+    </nav>
+
+</header>   
+
 
 
     <!-- Main Content -->
@@ -132,6 +144,26 @@
 
 </section>
 
+<!-- GitHub Repositories Section -->
+<section id="github" class="github-section">
+
+    <div class="section-heading">
+        <h2>My GitHub Repositories</h2>
+
+        <p>
+            Explore my projects and contributions on GitHub.
+        </p>
+    </div>
+
+    <div id="github-repos" class="github-repos">
+
+        <p id="repo-status" class="repo-status">
+            Loading repositories...
+        </p>
+
+    </div>
+
+</section>
 
 
         <!-- Contact Section -->
